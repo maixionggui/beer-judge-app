@@ -57,7 +57,7 @@ h2 { font-size: 1.15rem; font-weight: 900; margin: 26px 0 10px; }
 .tile.main { grid-column: span 1; }
 .hero { display: flex; gap: 14px; align-items: center; background: var(--accent-soft); border-radius: 20px; padding: 16px; margin-bottom: 16px; }
 .hero svg { width: 72px; height: 72px; flex: none; }
-.hero b { font-size: 1.25rem; font-weight: 900; display: block; }
+.hero b { font-size: 1.25rem; font-weight: 900; display: block; word-break: keep-all; overflow-wrap: anywhere; }
 
 .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
 .box { background: var(--bg); border: 2px solid var(--line); border-radius: var(--r); padding: 14px 16px; margin-bottom: 14px; }
@@ -114,6 +114,15 @@ th:first-child, td:first-child { text-align: left; }
 select.btn { appearance: auto; }
 
 /* 用語集 */
+.gl-top { position: sticky; top: calc(62px + env(safe-area-inset-top) - 8px); z-index: 5; background: var(--bg); padding: 4px 0 10px; }
+.searchbox { position: relative; }
+.sicon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); font-size: 18px; pointer-events: none; }
+.searchbox .search { padding-left: 44px; padding-right: 44px; border-color: var(--accent); background: var(--bg); box-shadow: 0 2px 0 var(--line); }
+.sclear { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); width: 36px; height: 36px; border: 0; border-radius: 50%; background: var(--soft); color: var(--sub); font-size: 20px; font-weight: 900; cursor: pointer; }
+.gl-cats { margin: 4px 0 10px; gap: 6px; }
+.gl-cats .chip { flex: none; min-height: 40px; padding: 6px 12px; }
+.chip .n, .gl-h .n { font-size: .75rem; font-weight: 800; color: var(--sub); margin-left: 2px; }
+.gl-h .n { margin-left: 8px; }
 .search { width: 100%; min-height: 48px; font-size: 16px; padding: 10px 14px; border: 2px solid var(--line); border-radius: var(--r); background: var(--soft); }
 .term { padding: 12px 0; border-bottom: 2px solid var(--soft); }
 .term b { font-weight: 900; font-size: 1.02rem; }
@@ -165,3 +174,4 @@ select.btn { appearance: auto; }
 @media (min-width: 700px) {
   .rates.wide .rate:not(.r-known), .rates.soft .rate:not(.r-known) { font-size: 1rem; }
 }
+.search::-webkit-search-cancel-button { -webkit-appearance: none; display: none; }

@@ -107,7 +107,7 @@
     var all = QS.length, cAll = countBy(QS);
     var weak = cAll.wrong + cAll.forgot + cAll.unknown;
     render("ビアジャッジ単語帳",
-      '<div class="hero">' + ICON.mug + "<div><b>今日も1杯ぶん学ぼう</b>" +
+      '<div class="hero">' + ICON.mug + "<div><b>今日もビールについて<wbr>学ぼう</b>" +
       '<span class="muted">全' + all + "問のうち " + cAll.known + "問を習得</span>" + stackBar(cAll, all) + "</div></div>" +
       '<div class="grid">' +
       tile("knowledge", "知識編", k[0], k[1]) +
@@ -350,29 +350,55 @@
 
   // ---------- 付録：用語集 ----------
   var glState = { q: "", cat: "" };
+  // 検索用の正規化：全角半角をそろえ、カタカナをひらがなにし、記号と空白を除く
+  function normKana(x) {
+    x = (x || "").normalize ? x.normalize("NFKC") : (x || "");
+    return x.toLowerCase().replace(/[\u30a1-\u30f6]/g, function (ch) { return String.fromCharCode(ch.charCodeAt(0) - 0x60); })
+      .replace(/[\s・･（）()「」、。ー\-－]/g, "");
+  }
   function glossary() {
     stopKeys();
-    var cats = [];
+    var cats = (window.GLOSSARY_CATS || []).slice();
     GL.forEach(function (g) { if (cats.indexOf(g.c) < 0) cats.push(g.c); });
+    var cnt = {}; GL.forEach(function (g) { cnt[g.c] = (cnt[g.c] || 0) + 1; });
     render("用語集",
-      '<input id="gq" class="search" type="search" placeholder="用語・読み・説明で検索" value="' + esc(glState.q) + '">' +
-      '<div class="chips" style="margin:12px 0">' + [""].concat(cats).map(function (c) {
-        return '<button class="chip' + (glState.cat === c ? " on" : "") + '" data-cat="' + esc(c) + '">' + (c ? esc(c) : "すべて") + "</button>";
+      '<div class="gl-top"><div class="searchbox"><span class="sicon" aria-hidden="true">🔍</span>' +
+      '<input id="gq" class="search" type="search" placeholder="用語・読み・説明で検索" value="' + esc(glState.q) + '" aria-label="用語集を検索">' +
+      '<button class="sclear" id="gclear" aria-label="検索をクリア">×</button></div></div>' +
+      '<div class="chips gl-cats">' + [""].concat(cats).map(function (c) {
+        return '<button class="chip' + (glState.cat === c ? " on" : "") + '" data-cat="' + esc(c) + '">' + (c ? esc(c) : "すべて") +
+          '<span class="n">' + (c ? cnt[c] : GL.length) + "</span></button>";
       }).join("") + "</div>" +
-      '<p class="muted" id="gcount"></p><div class="box" id="glist"></div>');
+      '<p class="muted" id="gcount"></p><div id="glist"></div>');
     function draw() {
-      var q = glState.q.trim().toLowerCase();
+      var q = normKana(glState.q);
       var list = GL.filter(function (g) {
         if (glState.cat && g.c !== glState.cat) return false;
         if (!q) return true;
-        return (g.t + " " + (g.r || "") + " " + g.d).toLowerCase().indexOf(q) >= 0;
+        return normKana(g.t + " " + (g.r || "") + " " + g.d).indexOf(q) >= 0;
       });
-      document.getElementById("gcount").textContent = list.length + "語";
-      document.getElementById("glist").innerHTML = list.length ? list.map(function (g) {
-        return '<div class="term"><b>' + esc(g.t) + '</b><span class="cat">' + esc(g.c) + "</span><p>" + esc(g.d) + "</p></div>";
-      }).join("") : '<p class="muted">見つかりませんでした。</p>';
+      // 用語名・読みに一致したものを先に出す
+      if (q) list.sort(function (x, y) {
+        var hx = normKana(x.t + (x.r || "")).indexOf(q) >= 0 ? 0 : 1, hy = normKana(y.t + (y.r || "")).indexOf(q) >= 0 ? 0 : 1;
+        return hx - hy;
+      });
+      document.getElementById("gcount").textContent = (q ? "「" + glState.q.trim() + "」の検索結果：" : "") + list.length + "語";
+      document.getElementById("gclear").style.visibility = glState.q ? "visible" : "hidden";
+      var html = "";
+      if (!list.length) html = '<div class="box"><p class="muted">見つかりませんでした。別の言い方やひらがなでも試してください。</p></div>';
+      else if (q) html = '<div class="box">' + list.map(termHtml).join("") + "</div>";
+      else cats.forEach(function (c) {
+        var items = list.filter(function (g) { return g.c === c; });
+        if (items.length) html += '<h2 class="gl-h">' + esc(c) + '<span class="n">' + items.length + '語</span></h2><div class="box">' + items.map(termHtml).join("") + "</div>";
+      });
+      document.getElementById("glist").innerHTML = html;
     }
-    document.getElementById("gq").addEventListener("input", function () { glState.q = this.value; draw(); });
+    function termHtml(g) {
+      return '<div class="term"><b>' + esc(g.t) + "</b>" + (glState.cat || !normKana(glState.q) ? "" : '<span class="cat">' + esc(g.c) + "</span>") + "<p>" + esc(g.d) + "</p></div>";
+    }
+    var gq = document.getElementById("gq");
+    gq.addEventListener("input", function () { glState.q = this.value; draw(); });
+    document.getElementById("gclear").addEventListener("click", function () { glState.q = ""; gq.value = ""; draw(); gq.focus(); });
     on("[data-cat]", "click", function () {
       glState.cat = this.getAttribute("data-cat");
       Array.prototype.forEach.call(view.querySelectorAll("[data-cat]"), function (b) { b.classList.toggle("on", b.getAttribute("data-cat") === glState.cat); });
