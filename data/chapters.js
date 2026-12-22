@@ -1,6 +1,7 @@
-// チャプター定義
+// チャプター定義（並び順は表示順。K15 は後から追加したため K01 の次に置いている）
 window.CHAPTERS = [
   { id: "K01", section: "knowledge", title: "ビールの基礎と分類" },
+  { id: "K15", section: "knowledge", title: "スタイル体系と酒類の区分" },
   { id: "K02", section: "knowledge", title: "ビールの歴史と文化" },
   { id: "K03", section: "knowledge", title: "麦芽と副原料" },
   { id: "K04", section: "knowledge", title: "ホップ" },
@@ -23,8 +24,7 @@ window.CHAPTERS = [
   { id: "S07", section: "style", title: "ポーター・スタウトとアイルランド・スコットランドのエール" },
   { id: "S08", section: "style", title: "北米のエール" },
   { id: "S09", section: "style", title: "フルーツ・スパイス・特殊原料のビール" },
-  { id: "S10", section: "style", title: "熟成・木樽・スモーク・その他スペシャルティ" },
-  { id: "S11", section: "style", title: "フリースタイル・発泡酒とスタイル体系" }
+  { id: "S10", section: "style", title: "熟成・木樽・スモーク・その他スペシャルティ" }
 ];
 window.QUESTIONS = [];
 // 問題追加用: Q("K01-1-001", "問題文", "回答", { note, styleNo, source })

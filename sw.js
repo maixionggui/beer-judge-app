@@ -1,8 +1,8 @@
 // オフライン用キャッシュ。問題やアプリを更新したら VERSION を上げる。
-var VERSION = "v1";
+var VERSION = "v2";
 var FILES = [
   "./", "index.html", "style.css", "app.js", "manifest.json", "icon.svg", "icon-192.png", "icon-512.png",
-  "data/chapters.js", "data/sample_knowledge.js", "data/sample_style.js"
+  "data/chapters.js", "data/sample_knowledge.js", "data/sample_style.js", "data/glossary.js", "data/map_shapes.js", "data/map_places.js"
 ];
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(VERSION).then(function (c) { return c.addAll(FILES); }).then(function () { return self.skipWaiting(); }));

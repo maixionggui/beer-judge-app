@@ -3,16 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#b8741a">
+<meta name="theme-color" content="#ff9600">
 <title>ビアジャッジ単語帳</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800;900&family=Nunito:wght@600;700;800;900&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="bar">
-  <button id="btn-home" class="bar-btn" aria-label="ホーム">🏠</button>
+  <button id="btn-home" class="bar-btn" aria-label="ホームへ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg></button>
   <h1 id="title">ビアジャッジ単語帳</h1>
   <span class="bar-btn"></span>
 </header>
@@ -20,6 +23,9 @@
 <script src="data/chapters.js"></script>
 <script src="data/sample_knowledge.js"></script>
 <script src="data/sample_style.js"></script>
+<script src="data/glossary.js"></script>
+<script src="data/map_shapes.js"></script>
+<script src="data/map_places.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
