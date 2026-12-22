@@ -6,7 +6,7 @@
     { key: "known", label: "分かった", desc: "正しく答えられた" },
     { key: "forgot", label: "思い出せなかった", br: "思い出せ<wbr>なかった", desc: "知っているはず" },
     { key: "wrong", label: "間違えた", desc: "答えたが誤り" },
-    { key: "unknown", label: "全く分からなかった", br: "全く<wbr>分からなかった", desc: "知らなかった" }
+    { key: "unknown", label: "知らなかった", desc: "初めて見た" }
   ];
   var TARGETS = [{ key: "none", label: "未回答" }].concat(RATES);
   var LABEL = {}; TARGETS.forEach(function (t) { LABEL[t.key] = t.label; });

@@ -1,6 +1,6 @@
 /* デザイン：awesome-design-skills の「Lingo」をもとに、ビールらしいオレンジを主役に調整
    ・丸みのある形、押し込めるような立体的な下線（border-bottom）
-   ・評価色：分かった=緑、思い出せなかった=黄、間違えた=赤、全く分からなかった=紫 */
+   ・評価色：分かった=緑、思い出せなかった=黄、間違えた=赤、知らなかった=紫 */
 :root {
   --bg: #ffffff; --soft: #f7f7f7; --fg: #3c3c3c; --sub: #777777; --line: #e5e5e5;
   --accent: #ff9600; --accent-dk: #cd7900; --accent-fg: #3a2300; --accent-soft: #fff4e0;
