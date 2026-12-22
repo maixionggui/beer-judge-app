@@ -1,5 +1,5 @@
 // オフライン用キャッシュ。問題やアプリを更新したら VERSION を上げる。
-var VERSION = "v2";
+var VERSION = "v3";
 var FILES = [
   "./", "index.html", "style.css", "app.js", "manifest.json", "icon.svg", "icon-192.png", "icon-512.png",
   "data/chapters.js", "data/sample_knowledge.js", "data/sample_style.js", "data/glossary.js", "data/map_shapes.js", "data/map_places.js"

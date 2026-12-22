@@ -4,9 +4,9 @@
   var STORE_KEY = "beerjudge.v1";
   var RATES = [
     { key: "known", label: "分かった", desc: "正しく答えられた" },
-    { key: "forgot", label: "思い出せなかった", desc: "知っているはず" },
+    { key: "forgot", label: "思い出せなかった", br: "思い出せ<wbr>なかった", desc: "知っているはず" },
     { key: "wrong", label: "間違えた", desc: "答えたが誤り" },
-    { key: "unknown", label: "全く分からなかった", desc: "知らなかった" }
+    { key: "unknown", label: "全く分からなかった", br: "全く<wbr>分からなかった", desc: "知らなかった" }
   ];
   var TARGETS = [{ key: "none", label: "未回答" }].concat(RATES);
   var LABEL = {}; TARGETS.forEach(function (t) { LABEL[t.key] = t.label; });
@@ -257,8 +257,8 @@
         "</div>" +
         '<div class="qfoot">' +
         (shown
-          ? '<div class="rates">' + RATES.map(function (r) {
-              return '<button class="rate r-' + r.key + '" data-rate="' + r.key + '">' + r.label + "</button>";
+          ? '<div class="rates ' + (db.prefs.layout || "soft") + '">' + RATES.map(function (r) {
+              return '<button class="rate r-' + r.key + '" data-rate="' + r.key + '">' + (r.br || r.label) + "</button>";
             }).join("") + "</div>"
           : '<button id="show" class="btn primary block show">答えを見る</button>') +
         '<div class="qtools"><button class="link" id="undo"' + (answers.length ? "" : " disabled") + '>1問戻る</button><button class="link" id="quit">中断する</button></div>' +
@@ -469,6 +469,10 @@
       '<div class="row" style="margin-top:8px">文字サイズ ' + ["s", "m", "l"].map(function (k) {
         var cur = db.prefs.fs || "m";
         return '<button class="btn' + (cur === k ? " primary" : "") + '" data-fs="' + k + '">' + { s: "小", m: "中", l: "大" }[k] + "</button>";
+      }).join("") + "</div>" +
+      '<div style="margin-top:12px">評価ボタンの配置</div><div class="chips" style="margin-top:6px">' + [["grid", "2×2"], ["wide", "1＋3"], ["soft", "1＋3（控えめ）"]].map(function (o) {
+        var cur = db.prefs.layout || "soft";
+        return '<button class="chip' + (cur === o[0] ? " on" : "") + '" data-layout="' + o[0] + '">' + o[1] + "</button>";
       }).join("") + "</div></div>" +
       '<div class="box"><h3>学習記録のバックアップ</h3><p class="muted">記録はこの端末のブラウザ内にだけ保存されます。PC とスマホで引き継ぐときや、ブラウザのデータを消す前に書き出してください。（回答済み ' + answered + "問）</p>" +
       '<div class="row"><button class="btn primary" id="exp">書き出す</button><label class="btn">読み込む<input type="file" id="imp" accept=".json,application/json" hidden></label></div></div>' +
@@ -477,6 +481,7 @@
       '</select><button class="btn danger" id="reset">リセット</button></div><p class="muted" id="rs-msg"></p></div>' +
       '<p class="muted">問題数 ' + QS.length + "問</p>");
     document.getElementById("dark").addEventListener("change", function () { db.prefs.dark = this.checked; save(); applyPrefs(); });
+    on("[data-layout]", "click", function () { db.prefs.layout = this.getAttribute("data-layout"); save(); settings(); });
     on("[data-fs]", "click", function () { db.prefs.fs = this.getAttribute("data-fs"); save(); applyPrefs(); settings(); });
     document.getElementById("exp").addEventListener("click", function () {
       var blob = new Blob([JSON.stringify(db, null, 1)], { type: "application/json" });
