@@ -20,6 +20,8 @@ for f in sorted(glob.glob(os.path.join(src, '*.tsv'))):
         if m and int(m.group(1)) != items: print(f'  注意 {f}:{ln}: 個数{m.group(1)}と回答数{items}が違う: {q} / {a}')
         n[lv] += 1
         qid = f'{ch}-{lv}-{n[lv]:03d}'
+        # 除外した問題: 番号だけ使って出力しない（後ろの問題の ID がずれないように）
+        if q.startswith('【除外】'): continue
         lines.append((qid, q, a, note, styleNo))
         rows.append([qid, ch, lv, q, a, note, styleNo])
     with open(os.path.join(out, f'{ch}.js'), 'w', encoding='utf-8') as w:
